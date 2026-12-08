@@ -76,7 +76,7 @@ The video is the first thing in the note, so the reader can watch it and take no
    > ![](<video url>)
    ```
 
-   With Media Extended, the `![](url)` embed plays inside the note, and clicking the link opens the player in a split pane. Without the plugin, Obsidian still embeds YouTube videos natively. Other markdown viewers show the links only.
+   With Media Extended, the `![](url)` embed plays inside the note, and clicking the link opens the player in a split pane. Only the link uses the reader's Web viewer login (YouTube Premium, no ads), so keep it first in the block. Without the plugin, Obsidian still embeds YouTube videos natively. Other markdown viewers show the links only.
 3. **`## My notes`**, empty, for the reader's own notes. With the cursor there, Media Extended's "take timestamp" and "take screenshot" commands insert time-linked notes while the video plays.
 4. **Step 1 structure**, then (after confirmation) **Step 2 breakdown**, with segment times as `#t=` links.
 5. **Transcript.** Save it next to the note as `<note stem> - Transcript.md` (`--format md`) and link it from the watch block and from frontmatter (`transcript:`). Pasted transcripts are saved there as given.

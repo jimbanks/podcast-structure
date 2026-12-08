@@ -51,6 +51,15 @@ The output is plain markdown, but it is laid out for [Obsidian](https://obsidian
 - every segment time and transcript line is a `#t=` link that jumps the player to that moment
 - the note is registered as the video's media note (`media:` in the frontmatter), and its timestamp and screenshot commands drop time-linked notes into the **My notes** section while you watch
 
+**Watching while logged in (e.g. YouTube Premium, no ads):** Media Extended can play YouTube inside Obsidian's core Web viewer with your own login.
+
+1. Turn on the core plugin **Settings → Core plugins → Web viewer**.
+2. Run **Media Extended: Open web viewer integration setup wizard** from the command palette and follow it (Obsidian needs a restart).
+3. In **Settings → Media Extended**, set *Open hosted media in…* to **Web viewer**.
+4. Run **Media Extended: Login to media hosting services (YouTube, Bilibili, etc.)** and sign in to YouTube once.
+
+After that, clicking **▶ Open the video** in a note plays it logged in. The small embedded player in the note may still play as a logged-out viewer, so use the link when ads matter.
+
 Without Media Extended, Obsidian still embeds the YouTube player, and every link opens YouTube at the right time. In other markdown viewers you get the links.
 
 ## Saving output
