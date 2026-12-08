@@ -10,7 +10,7 @@ It works in two steps:
 ## Install
 
 ```bash
-git clone https://github.com/<you>/podcast-structure ~/.claude/skills/podcast-structure
+git clone https://github.com/jimbanks/podcast-structure ~/.claude/skills/podcast-structure
 ```
 
 For a single project, clone it into `<project>/.claude/skills/podcast-structure` instead.
