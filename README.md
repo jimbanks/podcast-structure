@@ -47,7 +47,7 @@ Exit codes: `0` = transcript written, `2` = no captions, `3` = non-YouTube link 
 
 The output is plain markdown, but it is laid out for [Obsidian](https://obsidian.md) with the [Media Extended](https://github.com/aidenlx/media-extended) plugin (Settings → Community plugins → Browse → "Media Extended"). With both installed:
 
-- the video plays inside the note, at the top, so you can watch and read the breakdown side by side
+- one click on **▶ Open the video in a split pane** at the top of the note opens the player beside it, so you can watch and read the breakdown side by side
 - every segment time and transcript line is a `#t=` link that jumps the player to that moment
 - the note is registered as the video's media note (`media:` in the frontmatter), and its timestamp and screenshot commands drop time-linked notes into the **My notes** section while you watch
 
@@ -58,9 +58,9 @@ The output is plain markdown, but it is laid out for [Obsidian](https://obsidian
 3. In **Settings → Media Extended**, set *Open hosted media in…* to **Web viewer**.
 4. Run **Media Extended: Login to media hosting services (YouTube, Bilibili, etc.)** and sign in to YouTube once.
 
-After that, clicking **▶ Open the video** in a note plays it logged in. The small embedded player in the note may still play as a logged-out viewer, so use the link when ads matter.
+After that, **▶ Open the video in a split pane** plays it logged in. That's why notes link to the video rather than embedding a player: an embedded player plays logged out.
 
-Without Media Extended, Obsidian still embeds the YouTube player, and every link opens YouTube at the right time. In other markdown viewers you get the links.
+Without Media Extended, every link opens YouTube at the right time. In other markdown viewers you get the links.
 
 ## Saving output
 

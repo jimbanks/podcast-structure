@@ -67,16 +67,14 @@ Output, following `references/output-format.md` § Step 2:
 The video is the first thing in the note, so the reader can watch it and take notes in the same place. Laid out for Obsidian with the [Media Extended](https://github.com/aidenlx/media-extended) plugin, it still reads cleanly in any markdown viewer.
 
 1. **Frontmatter `media: <video url>`.** Media Extended treats the note as the media note for that video, so timestamps and screenshots taken while watching go into it.
-2. **Watch block**, straight after the H1 title and before any analysis:
+2. **Watch block**, straight after the H1 title and before any analysis. The video link is the most prominent thing in it:
 
    ```markdown
    > [!video] Watch: <Episode title>
-   > **[▶ Open the video](<video url>)** · [YouTube](<video url>) · Transcript: [[<note stem> - Transcript]]
-   >
-   > ![](<video url>)
+   > **[▶ Open the video in a split pane](<video url>)** · Transcript: [[<note stem> - Transcript]]
    ```
 
-   With Media Extended, the `![](url)` embed plays inside the note, and clicking the link opens the player in a split pane. Only the link uses the reader's Web viewer login (YouTube Premium, no ads), so keep it first in the block. Without the plugin, Obsidian still embeds YouTube videos natively. Other markdown viewers show the links only.
+   Don't embed the player in the note (`![](url)`). With Media Extended set to open hosted media in the Web viewer, clicking the link opens the player in a split pane beside the note, using the reader's own YouTube login (Premium means no ads). An embedded player plays logged out. Without Media Extended, the link opens YouTube.
 3. **`## My notes`**, empty, for the reader's own notes. With the cursor there, Media Extended's "take timestamp" and "take screenshot" commands insert time-linked notes while the video plays.
 4. **Step 1 structure**, then (after confirmation) **Step 2 breakdown**, with segment times as `#t=` links.
 5. **Transcript.** Save it next to the note as `<note stem> - Transcript.md` (`--format md`) and link it from the watch block and from frontmatter (`transcript:`). Pasted transcripts are saved there as given.
