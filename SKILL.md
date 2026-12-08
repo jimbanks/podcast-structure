@@ -20,7 +20,7 @@ Take whatever the user gave you.
 |---|---|
 | Pasted transcript text | Use it as given. Timestamps are optional. Without them, give each segment's position as a share of the episode (e.g. "first ~10%") instead of inventing times. |
 | A transcript file | Read it. |
-| YouTube URL | `python3 scripts/fetch_transcript.py "<url>" --out <tmpdir>/transcript.txt`, then read the file. |
+| YouTube URL | `python3 scripts/fetch_transcript.py "<url>" --out <tmpdir>/transcript.txt`, then read the file. When saving output (see **Saving**), also run it with `--format md --out "<save folder>/<note stem> - Transcript.md"` to keep a transcript whose timestamps link to the video. |
 | Apple Podcasts or Spotify URL | Run the same command. It exits **3** and prints JSON: the episode title, the show and some YouTube `candidates`, each with a `title_match` score. If the top candidate scores ≥ 0.85, is on the show's own channel and runs about the same length, re-run with its URL and tell the user which YouTube video you used. Otherwise list the candidates and ask the user to pick one or paste the transcript. |
 
 Exit codes: `0` means it worked. `2` means the video has no captions, so ask the user to paste the transcript. `4` is an error; read stderr, and if yt-dlp is missing, tell the user how to install it (`brew install yt-dlp` or `pipx install yt-dlp`).
@@ -59,4 +59,24 @@ Output, following `references/output-format.md` § Step 2:
 - **Structure over content.** A breakdown that reads like episode notes has missed the point. Every bullet should say something about how the episode is built.
 - **Name the specifics.** Tools, numbers, named examples and sponsors belong in the breakdown, because they show how the show makes its points.
 - **Auto-captions are noisy.** Speaker labels are often missing and words get mangled. Work out who is speaking from context, and don't quote garbled lines as exact words.
-- **Saving.** If the project or a companion skill names a save location and note format, save there after Step 1 and update the same file after Step 2. Otherwise show the output in chat and offer to save it as `podcast-structure-<show>-<episode>.md` in the current folder.
+- **Saving.** If the project or a companion skill names a save location and note format, save there after Step 1 and update the same file after Step 2. Otherwise show the output in chat and offer to save it as `podcast-structure-<show>-<episode>.md` in the current folder. Saved notes follow **Saved note layout** below.
+- **Timestamps are links.** In a saved note, write every segment start time as a link to that moment: `[01:40](<video url>#t=100)`. `#t=<seconds>` opens the video at that point in a browser and in Obsidian's Media Extended player.
+
+## Saved note layout
+
+The video is the first thing in the note, so the reader can watch it and take notes in the same place. Laid out for Obsidian with the [Media Extended](https://github.com/aidenlx/media-extended) plugin, it still reads cleanly in any markdown viewer.
+
+1. **Frontmatter `media: <video url>`.** Media Extended treats the note as the media note for that video, so timestamps and screenshots taken while watching go into it.
+2. **Watch block**, straight after the H1 title and before any analysis:
+
+   ```markdown
+   > [!video] Watch: <Episode title>
+   > **[▶ Open the video](<video url>)** · [YouTube](<video url>) · Transcript: [[<note stem> - Transcript]]
+   >
+   > ![](<video url>)
+   ```
+
+   With Media Extended, the `![](url)` embed plays inside the note, and clicking the link opens the player in a split pane. Without the plugin, Obsidian still embeds YouTube videos natively. Other markdown viewers show the links only.
+3. **`## My notes`**, empty, for the reader's own notes. With the cursor there, Media Extended's "take timestamp" and "take screenshot" commands insert time-linked notes while the video plays.
+4. **Step 1 structure**, then (after confirmation) **Step 2 breakdown**, with segment times as `#t=` links.
+5. **Transcript.** Save it next to the note as `<note stem> - Transcript.md` (`--format md`) and link it from the watch block and from frontmatter (`transcript:`). Pasted transcripts are saved there as given.

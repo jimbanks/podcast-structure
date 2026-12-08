@@ -39,7 +39,19 @@ You can also run the fetcher on its own:
 python3 scripts/fetch_transcript.py "<url>" --out transcript.txt
 ```
 
+Add `--format md` for a markdown transcript with every timestamp linked to the video.
+
 Exit codes: `0` = transcript written, `2` = no captions, `3` = non-YouTube link (YouTube candidates printed as JSON), `4` = error.
+
+## Best experience: Obsidian + Media Extended
+
+The output is plain markdown, but it is laid out for [Obsidian](https://obsidian.md) with the [Media Extended](https://github.com/aidenlx/media-extended) plugin (Settings → Community plugins → Browse → "Media Extended"). With both installed:
+
+- the video plays inside the note, at the top, so you can watch and read the breakdown side by side
+- every segment time and transcript line is a `#t=` link that jumps the player to that moment
+- the note is registered as the video's media note (`media:` in the frontmatter), and its timestamp and screenshot commands drop time-linked notes into the **My notes** section while you watch
+
+Without Media Extended, Obsidian still embeds the YouTube player, and every link opens YouTube at the right time. In other markdown viewers you get the links.
 
 ## Saving output
 
@@ -50,7 +62,8 @@ By default the output stays in the chat, and the skill offers to save it as a ma
 ```
 SKILL.md                     the workflow Claude follows
 references/output-format.md  worked example of both steps
-scripts/fetch_transcript.py  transcript fetcher (YouTube + Apple/Spotify → YouTube match)
+scripts/fetch_transcript.py  transcript fetcher (YouTube + Apple/Spotify → YouTube match);
+                             --format md writes a transcript with clickable timestamps
 ```
 
 ## Licence

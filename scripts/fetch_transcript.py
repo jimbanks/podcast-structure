@@ -2,12 +2,16 @@
 """Fetch a timestamped transcript for a video podcast episode.
 
 Usage:
-    fetch_transcript.py <url> [--out FILE] [--lang en] [--chunk 30]
+    fetch_transcript.py <url> [--out FILE] [--format txt|md] [--lang en] [--chunk 30]
 
 YouTube URLs: pulls the episode's captions (uploaded first, auto-generated
 as fallback) with yt-dlp and writes a plain-text transcript, one line per
 ~30 seconds, each prefixed [HH:MM:SS]. A metadata header (title, channel,
 duration, upload date, chapters) goes at the top.
+
+--format md writes a markdown transcript instead: every timestamp is a link
+to that moment in the video (<url>#t=<seconds>), so it opens at the right
+point in a browser, or in Obsidian's Media Extended player.
 
 Apple Podcasts / Spotify / other URLs: these platforms do not expose a
 transcript to scripts. The script reads the episode title and show name,
@@ -98,6 +102,25 @@ def json3_to_lines(data, chunk):
     return [(s, re.sub(r"\s+", " ", html.unescape(t))) for s, t in lines]
 
 
+def ts_link(url, seconds):
+    # "#t=<seconds>" is the W3C media fragment Media Extended seeks with; YouTube honours it too.
+    return f"[{hms(seconds)}]({url.split('#')[0]}#t={int(seconds)})"
+
+
+def markdown(meta, lines, source):
+    url = meta.get("webpage_url", "")
+    out = [f"# Transcript: {meta.get('title', '')}", "",
+           f"- **Video:** [{meta.get('title', '')}]({url})",
+           f"- **Channel:** {meta.get('channel') or meta.get('uploader', '')}",
+           f"- **Duration:** {hms(meta.get('duration') or 0)}",
+           f"- **Source:** {source}", ""]
+    chapters = meta.get("chapters") or []
+    if chapters:
+        out += ["## Chapters", ""] + [f"- {ts_link(url, c['start_time'])} {c.get('title', '')}" for c in chapters] + [""]
+    out += ["## Transcript", ""] + [f"{ts_link(url, st)} {t}\n" for st, t in lines]
+    return "\n".join(out) + "\n"
+
+
 def header(meta):
     out = [
         f"Title: {meta.get('title', '')}",
@@ -168,6 +191,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("url")
     ap.add_argument("--out", help="write transcript here (default: stdout)")
+    ap.add_argument("--format", choices=["txt", "md"], default="txt")
     ap.add_argument("--lang", default="en")
     ap.add_argument("--chunk", type=int, default=30, help="seconds per transcript line")
     a = ap.parse_args()
@@ -205,8 +229,11 @@ def main():
             data = download_json3(a.url, *track, tmp)
         lines = json3_to_lines(data, a.chunk)
         source = "uploaded captions" if track[0] == "subtitles" else "auto-generated captions"
-        text = header(meta) + f"\nTranscript source: {source} ({track[1]})\n\n" + \
-            "\n".join(f"[{hms(s)}] {t}" for s, t in lines) + "\n"
+        if a.format == "md":
+            text = markdown(meta, lines, f"{source} ({track[1]})")
+        else:
+            text = header(meta) + f"\nTranscript source: {source} ({track[1]})\n\n" + \
+                "\n".join(f"[{hms(s)}] {t}" for s, t in lines) + "\n"
     except Exception as e:  # noqa: BLE001
         print(f"Error: {e}", file=sys.stderr)
         return 4
